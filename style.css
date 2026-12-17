@@ -1,0 +1,1033 @@
+
+/* =========================
+   ОСНОВА
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #000;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================
+   ПЕРВАЯ СЕКЦИЯ
+========================= */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 650px;
+    background: #000;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+/* =========================
+   ФОТОГРАФИЯ БОЙЦА
+========================= */
+
+.soldier {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 58%;
+    height: 100%;
+    z-index: 1;
+
+    animation: soldierReveal 2s ease-out both;
+}
+
+.soldier img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+}
+
+/* =========================
+   ЗАТЕМНЕНИЕ
+========================= */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent 15%,
+            rgba(0, 0, 0, 0.15) 35%,
+            #000 75%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.55),
+            transparent 35%,
+            rgba(0, 0, 0, 0.15)
+        );
+}
+
+/* =========================
+   ДЫМ
+========================= */
+
+.smoke {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(65px);
+    opacity: 0;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(190, 195, 205, 0.22) 0%,
+        rgba(130, 140, 155, 0.12) 35%,
+        transparent 70%
+    );
+}
+
+.smoke-one {
+    width: 650px;
+    height: 450px;
+    left: -150px;
+    bottom: -50px;
+
+    animation: smokeMove 12s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+.smoke-two {
+    width: 550px;
+    height: 350px;
+    left: 100px;
+    top: 15%;
+
+    animation: smokeMove 15s ease-in-out infinite;
+    animation-delay: 3s;
+}
+
+.smoke-three {
+    width: 450px;
+    height: 300px;
+    left: 15%;
+    bottom: 10%;
+
+    animation: smokeMove 17s ease-in-out infinite;
+    animation-delay: 5s;
+}
+
+/* =========================
+   ПРАВАЯ ЧАСТЬ
+========================= */
+
+.hero-content {
+    position: relative;
+    z-index: 4;
+
+    width: 55%;
+    margin-left: auto;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 60px 5%;
+}
+
+/* =========================
+   ЛОГОТИПЫ
+========================= */
+
+.logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+
+    animation: logosReveal 1.5s ease-out both;
+    animation-delay: 0.6s;
+}
+
+.logo-young {
+    width: clamp(180px, 23vw, 320px);
+    height: auto;
+    object-fit: contain;
+}
+
+.logo-divider {
+    width: 2px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.logo-first {
+    width: clamp(50px, 8vw, 110px);
+    height: auto;
+    object-fit: contain;
+}
+
+/* =========================
+   ЗАГОЛОВОК
+========================= */
+
+.hero-heading {
+    margin-top: 110px;
+    text-align: center;
+
+    animation: headingReveal 1.5s ease-out both;
+    animation-delay: 1.1s;
+}
+
+.heading-city {
+    display: block;
+
+    font-size: clamp(55px, 7vw, 95px);
+    font-weight: 900;
+    letter-spacing: -4px;
+    line-height: 1;
+}
+
+.hero-heading h1 {
+    margin-top: 12px;
+
+    font-size: clamp(27px, 3.5vw, 45px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+}
+
+.heading-line {
+    width: 65px;
+    height: 3px;
+    background: #fff;
+    margin: 30px auto;
+}
+
+.hero-heading p {
+    color: #aaa;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   АНИМАЦИИ
+========================= */
+
+@keyframes soldierReveal {
+    from {
+        opacity: 0;
+        transform: scale(1.08);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes logosReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-35px);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes headingReveal {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes smokeMove {
+    0% {
+        opacity: 0;
+        transform: translate(-40px, 30px) scale(0.8);
+    }
+
+    30% {
+        opacity: 0.8;
+    }
+
+    60% {
+        opacity: 0.45;
+        transform: translate(80px, -40px) scale(1.3);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(150px, -90px) scale(1.5);
+    }
+}
+
+/* =========================
+   АДАПТИВНОСТЬ
+========================= */
+
+@media (max-width: 900px) {
+
+    .hero {
+        min-height: 750px;
+    }
+
+    .soldier {
+        width: 100%;
+    }
+
+    .hero-overlay {
+        background:
+            linear-gradient(
+                0deg,
+                #000 0%,
+                rgba(0, 0, 0, 0.75) 35%,
+                rgba(0, 0, 0, 0.2) 100%
+            );
+    }
+
+    .hero-content {
+        width: 100%;
+        justify-content: flex-end;
+        padding: 40px 20px 70px;
+    }
+
+    .logos {
+        margin-bottom: 65px;
+        gap: 22px;
+    }
+
+    .logo-young {
+        width: 180px;
+    }
+
+    .logo-first {
+        width: 85px;
+    }
+
+    .logo-divider {
+        height: 65px;
+    }
+
+    .hero-heading {
+        margin-top: 0;
+    }
+
+    .heading-city {
+        font-size: 60px;
+    }
+
+    .hero-heading h1 {
+        font-size: 29px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .logos {
+        gap: 15px;
+    }
+
+    .logo-young {
+        width: 145px;
+    }
+
+    .logo-first {
+        width: 75px;
+    }
+
+    .heading-city {
+        font-size: 48px;
+    }
+
+    .hero-heading h1 {
+        font-size: 24px;
+    }
+
+    .hero-heading p {
+        font-size: 12px;
+    }
+
+}
+
+/* Уважение к настройкам анимации пользователя */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* =========================
+   MEMORIAL SECTION
+========================= */
+
+.memorial {
+    position: relative;
+    min-height: 100vh;
+    padding: 75px 5%;
+    background:
+        radial-gradient(
+            ellipse at 10% 50%,
+            rgba(90, 90, 90, 0.12),
+            transparent 45%
+        ),
+        #050505;
+    overflow: hidden;
+}
+
+.memorial-container {
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* Верхняя панель */
+
+.memorial-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 65px;
+}
+
+.memorial-search {
+    display: flex;
+    align-items: center;
+    width: 480px;
+    max-width: 100%;
+    height: 58px;
+    padding: 0 20px;
+    border: 1px solid #393939;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.025);
+    transition: border-color .3s, background .3s;
+}
+
+.memorial-search:focus-within {
+    border-color: #888;
+    background: rgba(255,255,255,0.05);
+}
+
+.search-icon {
+    color: #aaa;
+    font-size: 30px;
+    margin-right: 15px;
+}
+
+.memorial-search input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 16px;
+}
+
+.memorial-search input::placeholder {
+    color: #777;
+}
+
+.memorial-caption {
+    color: #999;
+    font-size: 16px;
+    font-style: italic;
+    text-align: right;
+    line-height: 1.5;
+}
+
+/* Заголовок */
+
+.memorial-title {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 55px;
+}
+
+.title-line {
+    width: 3px;
+    height: 125px;
+    background: #fff;
+}
+
+.memorial-title h2 {
+    color: #fff;
+    font-size: clamp(42px, 5vw, 75px);
+    font-weight: 900;
+    line-height: .95;
+    letter-spacing: -3px;
+}
+
+/* Карточки */
+
+.heroes-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.hero-card {
+    position: relative;
+    background: linear-gradient(
+        145deg,
+        #171717,
+        #090909
+    );
+    border: 1px solid #353535;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+
+    opacity: 0;
+    transform: translateY(25px);
+    animation: cardReveal .7s ease forwards;
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+.hero-card:hover {
+    transform: translateY(-8px);
+    border-color: #888;
+    box-shadow: 0 15px 40px rgba(0,0,0,.45);
+}
+
+.hero-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center;
+    filter: grayscale(15%);
+    transition: transform .5s ease;
+}
+
+.hero-card:hover img {
+    transform: scale(1.04);
+}
+
+.hero-card-info {
+    position: relative;
+    z-index: 1;
+    padding: 18px 14px 20px;
+    background: linear-gradient(
+        0deg,
+        #090909,
+        rgba(9,9,9,.95)
+    );
+}
+
+.hero-card-name {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+
+.hero-card-dates {
+    color: #888;
+    font-size: 13px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #303030;
+}
+
+.hero-card-arrow {
+    width: 38px;
+    height: 38px;
+    margin: 18px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #555;
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+    transition: .3s;
+}
+
+.hero-card:hover .hero-card-arrow {
+    background: white;
+    color: black;
+}
+
+/* Нет результатов */
+
+.no-results {
+    display: none;
+    padding: 50px 20px;
+    color: #888;
+    text-align: center;
+    font-size: 16px;
+}
+
+/* Декоративный элемент */
+
+.memorial-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin: 60px auto 0;
+    max-width: 650px;
+    color: #888;
+    font-size: 28px;
+}
+
+.memorial-decoration span {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #777
+    );
+}
+
+.memorial-decoration span:last-child {
+    transform: rotate(180deg);
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.hero-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: .35s;
+}
+
+.hero-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.88);
+    backdrop-filter: blur(12px);
+}
+
+.modal-content {
+    position: relative;
+    z-index: 2;
+    width: 900px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 35px;
+    background: #111;
+    border: 1px solid #444;
+    border-radius: 15px;
+
+    transform: translateY(30px);
+    transition: transform .35s;
+}
+
+.hero-modal.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    z-index: 5;
+
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+.modal-person {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 35px;
+}
+
+.modal-person img {
+    width: 100%;
+    border-radius: 8px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.modal-info {
+    padding-top: 15px;
+}
+
+.modal-info h2 {
+    color: white;
+    font-size: 30px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.modal-dates {
+    color: #999;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.modal-info h3 {
+    color: white;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.modal-info p {
+    color: #aaa;
+    font-size: 15px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.modal-extra {
+    margin-top: 25px;
+}
+
+/* =========================
+   АДАПТИВНОСТЬ
+========================= */
+
+@keyframes cardReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1200px) {
+    .heroes-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+
+    .memorial {
+        padding: 55px 20px;
+    }
+
+    .memorial-top {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 45px;
+    }
+
+    .memorial-search {
+        width: 100%;
+    }
+
+    .memorial-caption {
+        text-align: left;
+    }
+
+    .memorial-title {
+        margin-bottom: 35px;
+    }
+
+    .memorial-title h2 {
+        font-size: 43px;
+    }
+
+    .title-line {
+        height: 90px;
+    }
+
+    .heroes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .hero-card-info {
+        padding: 13px 10px;
+    }
+
+    .hero-card-name {
+        font-size: 13px;
+    }
+
+    .hero-card-dates {
+        font-size: 11px;
+    }
+
+    .modal-person {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .modal-person img {
+        max-width: 230px;
+    }
+
+    .modal-content {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .heroes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-card {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .hero-card,
+    .hero-card img,
+    .hero-modal,
+    .modal-content {
+        transition: none;
+    }
+}
+
+
+/* =================================
+   СЕКЦИЯ СООБЩЕНИЯ ОБ ОШИБКАХ
+================================= */
+
+.report-section {
+    position: relative;
+    background: #000;
+    padding: 120px 25px;
+    overflow: hidden;
+}
+
+.report-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 70px 40px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: linear-gradient(
+        135deg,
+        #111,
+        #050505
+    );
+    overflow: hidden;
+}
+
+.report-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.report-subtitle {
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.report-content h2 {
+    color: #fff;
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: 800;
+    margin: 22px 0;
+    letter-spacing: -2px;
+}
+
+.report-content h2 span {
+    color: #777;
+}
+
+.report-content p {
+    color: #999;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 550px;
+    margin-bottom: 35px;
+}
+
+.report-line {
+    position: absolute;
+    top: 0;
+    left: 40px;
+    width: 70px;
+    height: 2px;
+    background: #fff;
+}
+
+.report-decoration {
+    position: absolute;
+    right: 70px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 220px;
+    color: rgba(255,255,255,0.025);
+    pointer-events: none;
+}
+
+.report-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 17px 27px;
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.report-button:hover {
+    background: #ccc;
+    transform: translateY(-3px);
+}
+
+.report-button span {
+    font-size: 19px;
+}
+
+
+/* =================================
+   НЕТ РЕЗУЛЬТАТОВ ПОИСКА
+================================= */
+
+.no-results {
+    display: none;
+    max-width: 650px;
+    margin: 65px auto;
+    padding: 45px 30px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: #0b0b0b;
+    animation: fadeInResults 0.5s ease forwards;
+}
+
+.no-results-icon {
+    font-size: 45px;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.no-results h3 {
+    color: #fff;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.no-results p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 0 auto 28px;
+}
+
+@keyframes fadeInResults {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =================================
+   МОБИЛЬНАЯ ВЕРСИЯ
+================================= */
+
+@media (max-width: 768px) {
+
+    .report-section {
+        padding: 65px 15px;
+    }
+
+    .report-container {
+        padding: 55px 22px;
+    }
+
+    .report-content h2 {
+        font-size: 36px;
+    }
+
+    .report-content p {
+        font-size: 14px;
+    }
+
+    .report-decoration {
+        right: 10px;
+        font-size: 120px;
+    }
+
+    .no-results {
+        padding: 35px 20px;
+        margin: 40px auto;
+    }
+
+    .no-results h3 {
+        font-size: 20px;
+    }
+
+}

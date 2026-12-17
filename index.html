@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Елабуга хранит память героев. Мемориал памяти бойцов.">
+
+    <meta name="theme-color" content="#000000">
+
+    <title>Елабуга — Хранит память героев</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main>
+
+        <!-- =================================
+             ПЕРВАЯ СЕКЦИЯ — ГЛАВНЫЙ ЭКРАН
+        ================================== -->
+
+        <section class="hero">
+
+            <!-- Фотография бойца -->
+            <div class="soldier">
+                <img
+                    src="images/soldier.png"
+                    alt="Боец"
+                >
+            </div>
+
+            <!-- Дым -->
+            <div class="smoke smoke-one"></div>
+            <div class="smoke smoke-two"></div>
+            <div class="smoke smoke-three"></div>
+
+            <!-- Затемнение -->
+            <div class="hero-overlay"></div>
+
+            <!-- Правая часть -->
+            <div class="hero-content">
+
+                <div class="logos">
+
+                    <img
+                        src="images/young-guard.png"
+                        class="logo-young"
+                        alt="Молодая Гвардия"
+                    >
+
+                    <div class="logo-divider"></div>
+
+                    <img
+                        src="images/first.png"
+                        class="logo-first"
+                        alt="Первые"
+                    >
+
+                </div>
+
+                <div class="hero-heading">
+
+                    <span class="heading-city">
+                        ЕЛАБУГА
+                    </span>
+
+                    <h1>
+                        ХРАНИТ ПАМЯТЬ
+                        <br>
+                        ГЕРОЕВ
+                    </h1>
+
+                    <div class="heading-line"></div>
+
+                    <p>
+                        Память о подвиге живёт в наших сердцах.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             ВТОРАЯ СЕКЦИЯ — КАТАЛОГ ГЕРОЕВ
+        ================================== -->
+
+        <section class="memorial" id="memorial">
+
+            <div class="memorial-container">
+
+                <!-- Поиск -->
+                <div class="memorial-top">
+
+                    <div class="memorial-search">
+
+                        <span class="search-icon">⌕</span>
+
+                        <input
+                            type="search"
+                            id="heroSearch"
+                            placeholder="Поиск по фамилии, имени..."
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+                    <div class="memorial-caption">
+                        Их имена навсегда останутся
+                        <br>
+                        в нашей памяти...
+                    </div>
+
+                </div>
+
+
+                <!-- Заголовок -->
+                <div class="memorial-title">
+
+                    <span class="title-line"></span>
+
+                    <div>
+                        <h2>ГЕРОИ</h2>
+                        <h2>СРЕДИ НАС</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- Карточки загружаются из JSON -->
+                <div
+                    class="heroes-grid"
+                    id="heroesGrid"
+                ></div>
+
+
+                <!-- Сообщение при отсутствии результатов -->
+                <div
+                    class="no-results"
+                    id="noResults"
+                >
+
+                    <div class="no-results-icon">⌕</div>
+
+                    <h3>НИКОГО НЕ НАШЛИ</h3>
+
+                    <p>
+                        Проверьте, правильно ли вы ввели ФИО.
+                        Если это не ошибка, вы можете оставить
+                        заявку на данной форме. Мы рассмотрим её
+                        и обновим информацию в ближайшее время.
+                    </p>
+
+                    <a
+                        href="https://forms.yandex.ru/u/6b243391974ab29c15fd82ec"
+                        class="report-button"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Оставить заявку
+                        <span>↗</span>
+                    </a>
+
+                </div>
+
+
+                <!-- Декоративный элемент -->
+                <div class="memorial-decoration">
+
+                    <span></span>
+
+                    <div>★</div>
+
+                    <span></span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             ТРЕТЬЯ СЕКЦИЯ — СООБЩИТЬ ОБ ОШИБКЕ
+        ================================== -->
+
+        <section class="report-section" id="report">
+
+            <div class="report-container">
+
+                <div class="report-line"></div>
+
+                <div class="report-content">
+
+                    <span class="report-subtitle">
+                        ВАЖНО ДЛЯ НАС
+                    </span>
+
+                    <h2>
+                        УВИДЕЛИ <span>ОШИБКУ?</span>
+                    </h2>
+
+                    <p>
+                        Если вы заметили неточность в информации
+                        о человеке или хотите дополнить его биографию,
+                        сообщите нам об этом.
+                    </p>
+
+                    <a
+                        href="https://forms.yandex.ru/u/6b2430266d2d73775a6d9d31"
+                        class="report-button"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Сообщить об ошибке
+                        <span>↗</span>
+                    </a>
+
+                </div>
+
+                <div class="report-decoration">✦</div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =================================
+         МОДАЛЬНОЕ ОКНО — БИОГРАФИЯ
+    ================================== -->
+
+    <div
+        class="hero-modal"
+        id="heroModal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Информация о человеке"
+    >
+
+        <!-- Затемнение -->
+        <div
+            class="modal-overlay"
+            id="modalOverlay"
+        ></div>
+
+
+        <!-- Содержимое -->
+        <div class="modal-content">
+
+            <button
+                class="modal-close"
+                id="modalClose"
+                aria-label="Закрыть"
+            >
+                &times;
+            </button>
+
+
+            <!-- Информация подставляется из JSON -->
+            <div id="modalBody"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

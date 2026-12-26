@@ -210,3 +210,55 @@ document.addEventListener("keydown", event => {
 
 // Запуск
 loadHeroes();
+
+// =================================
+// КНОПКА НАВЕРХ
+// =================================
+
+const scrollTop = document.getElementById("scrollTop");
+
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 400) {
+        scrollTop.classList.add("visible");
+    } else {
+        scrollTop.classList.remove("visible");
+    }
+});
+
+scrollTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+
+// =================================
+// ВИДЖЕТ ПОМОЩИ
+// =================================
+
+const helpButton = document.getElementById("helpButton");
+const helpCard = document.getElementById("helpCard");
+
+helpButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const isOpen = helpCard.classList.toggle("open");
+    helpButton.setAttribute("aria-expanded", String(isOpen));
+});
+
+// Закрытие при клике вне карточки
+document.addEventListener("click", (event) => {
+    if (
+        helpCard.classList.contains("open") &&
+        !helpCard.contains(event.target) &&
+        event.target !== helpButton
+    ) {
+        helpCard.classList.remove("open");
+        helpButton.setAttribute("aria-expanded", "false");
+    }
+});
+
+// Закрытие по Escape
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        helpCard.classList.remove("open");
+        helpButton.setAttribute("aria-expanded", "false");
+    }
+});

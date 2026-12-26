@@ -1051,3 +1051,158 @@ body {
 .changelog-link:hover {
    color: #fff;
 }
+
+/* =================================
+   КНОПКА НАВЕРХ
+================================= */
+
+.scroll-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 900;
+
+    width: 48px;
+    height: 48px;
+    border: 1px solid #444;
+    border-radius: 50%;
+    background: rgba(17, 17, 17, 0.9);
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+
+    transition: opacity .3s, visibility .3s, transform .3s, background .3s;
+}
+
+.scroll-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.scroll-top:hover {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+
+/* =================================
+   ВИДЖЕТ ПОМОЩИ
+================================= */
+
+.help-widget {
+    position: fixed;
+    right: 25px;
+    bottom: 85px;
+    z-index: 950;
+}
+
+.help-button {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #444;
+    border-radius: 50%;
+    background: rgba(17, 17, 17, 0.9);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: background .3s, color .3s, border-color .3s;
+}
+
+.help-button:hover {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+.help-card {
+    position: absolute;
+    right: 0;
+    bottom: 62px;
+
+    width: 300px;
+    max-width: calc(100vw - 50px);
+    padding: 22px;
+
+    background: #111;
+    border: 1px solid #444;
+    border-radius: 12px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+
+    transition: opacity .3s, visibility .3s, transform .3s;
+}
+
+.help-card.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.help-card-title {
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.help-card-text {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.help-card-link {
+    display: block;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+
+    border: 1px solid #333;
+    border-radius: 8px;
+
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+
+    transition: background .3s, border-color .3s;
+}
+
+.help-card-link:last-child {
+    margin-bottom: 0;
+}
+
+.help-card-link:hover {
+    background: #1c1c1c;
+    border-color: #777;
+}
+
+@media (max-width: 480px) {
+    .scroll-top,
+    .help-button {
+        width: 42px;
+        height: 42px;
+        font-size: 19px;
+    }
+
+    .help-widget {
+        bottom: 75px;
+    }
+}

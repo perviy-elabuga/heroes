@@ -1704,3 +1704,25 @@ body {
 @media (prefers-reduced-motion:reduce) {
     .memory-candle-art *, .memory-candle-stage { animation:none !important; transition:none !important; }
 }
+
+/* Центрирование счётчика и статуса под свечой */
+.memory-candle-section .dedicate-count,
+.memory-candle-section #dedicateCount,
+.memory-candle-section #dedicateStatus {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+.memory-candle-section .memory-candle-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+.memory-candle-section .dedicate-button {
+    margin-left: auto;
+    margin-right: auto;
+}

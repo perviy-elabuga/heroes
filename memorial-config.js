@@ -1,7 +1,6 @@
 // Публичные настройки Supabase для общего счётчика свечи памяти.
-// Здесь используются только Project URL и anon/public key.
-// Никогда не вставляйте сюда service_role key.
+// Используется только publishable key. Секретные ключи сюда не добавлять.
 window.MEMORIAL_CONFIG = {
-    url: "YOUR_SUPABASE_PROJECT_URL",
-    anonKey: "YOUR_SUPABASE_ANON_KEY"
+    url: "https://fhhgpnhqslgtzpdrqoyz.supabase.co",
+    anonKey: "sb_publishable_HUXEDBvr0f4up99LKe1y1g_Jg9xN71K"
 };

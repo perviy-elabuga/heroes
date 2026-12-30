@@ -95,19 +95,62 @@
                     <p>Пусть огонь этой свечи станет знаком того, что их имена и подвиг не будут забыты.</p>
                 </div>
 
-                <div class="memory-candle-stage" aria-label="Горящая свеча памяти">
-                    <div class="candle-light"></div>
-                    <div class="candle-flame">
-                        <span class="flame-core"></span>
-                    </div>
-                    <div class="candle-body">
-                        <div class="candle-wick"></div>
-                        <div class="candle-wax-drip candle-wax-drip-one"></div>
-                        <div class="candle-wax-drip candle-wax-drip-two"></div>
-                        <div class="candle-wax-sheen"></div>
-                    </div>
-                    <div class="candle-holder"></div>
-                    <div class="candle-reflection"></div>
+                <div class="memory-candle-stage" aria-label="Свеча памяти">
+                    <svg class="memory-candle-art" viewBox="0 0 280 340" role="img" aria-label="Восковая свеча в металлическом подсвечнике">
+                        <defs>
+                            <linearGradient id="waxBody" x1="0" x2="1">
+                                <stop offset="0" stop-color="#81786b"/>
+                                <stop offset=".12" stop-color="#c9c0b1"/>
+                                <stop offset=".34" stop-color="#f4eee1"/>
+                                <stop offset=".58" stop-color="#e4dccd"/>
+                                <stop offset=".82" stop-color="#b5aa99"/>
+                                <stop offset="1" stop-color="#71695f"/>
+                            </linearGradient>
+                            <linearGradient id="waxTop" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#f4ecdc"/>
+                                <stop offset=".55" stop-color="#c8bead"/>
+                                <stop offset="1" stop-color="#8c8274"/>
+                            </linearGradient>
+                            <linearGradient id="brass" x1="0" x2="0" y1="0" y2="1">
+                                <stop offset="0" stop-color="#d8bd83"/>
+                                <stop offset=".28" stop-color="#8f7044"/>
+                                <stop offset=".68" stop-color="#40301d"/>
+                                <stop offset="1" stop-color="#17120d"/>
+                            </linearGradient>
+                            <radialGradient id="candleAura">
+                                <stop offset="0" stop-color="#ffb45c" stop-opacity=".38"/>
+                                <stop offset=".42" stop-color="#d47a35" stop-opacity=".13"/>
+                                <stop offset="1" stop-color="#a34e20" stop-opacity="0"/>
+                            </radialGradient>
+                            <radialGradient id="flameFill" cx=".5" cy=".72" r=".7">
+                                <stop offset="0" stop-color="#fffce7"/>
+                                <stop offset=".22" stop-color="#ffe3a0"/>
+                                <stop offset=".57" stop-color="#ff9b43"/>
+                                <stop offset="1" stop-color="#d34e19" stop-opacity=".15"/>
+                            </radialGradient>
+                            <filter id="softGlow" x="-150%" y="-150%" width="400%" height="400%">
+                                <feGaussianBlur stdDeviation="13"/>
+                            </filter>
+                        </defs>
+                        <ellipse class="candle-aura" cx="140" cy="145" rx="120" ry="125" fill="url(#candleAura)" filter="url(#softGlow)"/>
+                        <ellipse cx="140" cy="309" rx="91" ry="15" fill="#000" opacity=".55"/>
+                        <path d="M66 294 Q140 281 214 294 L224 304 Q140 326 56 304Z" fill="url(#brass)"/>
+                        <ellipse cx="140" cy="294" rx="75" ry="10" fill="#c0a16c" opacity=".72"/>
+                        <ellipse cx="140" cy="291" rx="61" ry="6" fill="#2a2117"/>
+                        <path d="M94 133 Q94 126 102 125 L178 125 Q186 127 186 134 L186 285 Q186 295 176 297 L104 297 Q94 295 94 285Z" fill="url(#waxBody)"/>
+                        <path d="M96 143 Q101 137 105 145 L105 166 Q103 174 99 169Z" fill="#eee5d5" opacity=".9"/>
+                        <path d="M176 139 Q183 135 183 145 L182 180 Q178 187 175 178Z" fill="#b9af9f" opacity=".9"/>
+                        <path d="M106 137 Q110 130 116 135 L116 153 Q112 161 108 153Z" fill="#f3ecdf"/>
+                        <path d="M94 131 Q140 117 186 131 Q185 145 140 146 Q96 145 94 131Z" fill="url(#waxTop)"/>
+                        <ellipse cx="140" cy="132" rx="31" ry="7" fill="#81796e"/>
+                        <ellipse cx="140" cy="131" rx="22" ry="4.3" fill="#29241e"/>
+                        <path d="M140 130 Q138 121 141 111" stroke="#272019" stroke-width="4" stroke-linecap="round" fill="none"/>
+                        <path class="candle-flame-art" d="M140 111 C126 96 132 77 140 58 C149 77 155 96 140 111Z" fill="url(#flameFill)"/>
+                        <path class="flame-inner" d="M140 107 C135 97 138 87 141 80 C146 93 146 101 140 107Z" fill="#fff5ce"/>
+                        <path d="M140 111 C138 106 139 102 140 98" stroke="#31251a" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M107 151 Q111 145 112 157 L112 269" stroke="#fff" stroke-opacity=".22" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
                 </div>
 
                 <div class="memory-candle-action">

@@ -86,6 +86,40 @@
 
         </section>
 
+        <!-- СВЕЧА ПАМЯТИ -->
+        <section class="memory-candle-section" aria-labelledby="memoryCandleTitle">
+            <div class="memory-candle-scene">
+                <div class="memory-candle-copy">
+                    <span class="memory-candle-eyebrow">МЫ ПОМНИМ</span>
+                    <h2 id="memoryCandleTitle">СВЕЧА ПАМЯТИ</h2>
+                    <p>Пусть огонь этой свечи станет знаком того, что их имена и подвиг не будут забыты.</p>
+                </div>
+
+                <div class="memory-candle-stage" aria-label="Горящая свеча памяти">
+                    <div class="candle-light"></div>
+                    <div class="candle-flame">
+                        <span class="flame-core"></span>
+                    </div>
+                    <div class="candle-wick"></div>
+                    <div class="candle-body">
+                        <div class="candle-wax-drip candle-wax-drip-one"></div>
+                        <div class="candle-wax-drip candle-wax-drip-two"></div>
+                        <div class="candle-wax-sheen"></div>
+                    </div>
+                    <div class="candle-holder"></div>
+                    <div class="candle-reflection"></div>
+                </div>
+
+                <div class="memory-candle-action">
+                    <button type="button" class="dedicate-button" id="dedicateButton" disabled>
+                        Почтить память
+                    </button>
+                    <p class="dedicate-count" id="dedicateCount" aria-live="polite">Загрузка памятных отметок…</p>
+                    <p class="dedicate-status" id="dedicateStatus" role="status"></p>
+                </div>
+            </div>
+        </section>
+
 
         <!-- =================================
              ВТОРАЯ СЕКЦИЯ — КАТАЛОГ ГЕРОЕВ
@@ -384,6 +418,7 @@
          JAVASCRIPT
     ================================== -->
 
+    <script src="memorial-config.js"></script>
     <script src="script.js"></script>
     <script data-goatcounter="https://bezonov.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>

@@ -340,6 +340,97 @@ document.addEventListener("keydown", event => {
 
 });
 
+// =================================
+// ОБЩАЯ СВЕЧА ПАМЯТИ
+// =================================
+const dedicateButton = document.getElementById("dedicateButton");
+const dedicateCount = document.getElementById("dedicateCount");
+const dedicateStatus = document.getElementById("dedicateStatus");
+const memorialConfig = window.MEMORIAL_CONFIG || {};
+const supabaseReady = memorialConfig.url && memorialConfig.anonKey &&
+    !memorialConfig.url.includes("YOUR_") && !memorialConfig.anonKey.includes("YOUR_");
+
+function getVisitorToken() {
+    const storageKey = "elabuga-memory-visitor";
+    let token = localStorage.getItem(storageKey);
+    if (!token) {
+        token = crypto.randomUUID();
+        localStorage.setItem(storageKey, token);
+    }
+    return token;
+}
+
+async function callMemorialRpc(functionName, payload = {}) {
+    const response = await fetch(
+        memorialConfig.url.replace(/\\/$/, "") + "/rest/v1/rpc/" + functionName,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "apikey": memorialConfig.anonKey,
+                "Authorization": "Bearer " + memorialConfig.anonKey
+            },
+            body: JSON.stringify(payload)
+        }
+    );
+    if (!response.ok) throw new Error("Memorial service returned " + response.status);
+    return response.json();
+}
+
+function formatDedicationCount(count) {
+    const value = Number(count) || 0;
+    const mod10 = value % 10;
+    const mod100 = value % 100;
+    const word = mod10 === 1 && mod100 !== 11 ? "раз" :
+        mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14) ? "раза" : "раз";
+    return "Память почтили (" + value.toLocaleString("ru-RU") + ") " + word;
+}
+
+async function loadDedicationCount() {
+    if (!supabaseReady) {
+        dedicateCount.textContent = "Общий счётчик будет доступен после подключения";
+        dedicateStatus.textContent = "Сервис памяти ещё не настроен.";
+        dedicateButton.disabled = true;
+        return;
+    }
+    try {
+        const count = await callMemorialRpc("memory_dedication_count");
+        dedicateCount.textContent = formatDedicationCount(count);
+        dedicateButton.disabled = false;
+        if (localStorage.getItem("elabuga-memory-marked") === "yes") {
+            dedicateButton.textContent = formatDedicationCount(count);
+            dedicateButton.disabled = true;
+        }
+    } catch (error) {
+        console.error("Не удалось загрузить счётчик памяти:", error);
+        dedicateCount.textContent = "Не удалось загрузить общий счётчик";
+        dedicateStatus.textContent = "Попробуйте обновить страницу позже.";
+    }
+}
+
+dedicateButton.addEventListener("click", async () => {
+    if (!supabaseReady || dedicateButton.disabled) return;
+    dedicateButton.disabled = true;
+    dedicateButton.textContent = "Зажигаем свечу…";
+    dedicateStatus.textContent = "";
+    try {
+        const count = await callMemorialRpc("dedicate_memory", {
+            visitor_id: getVisitorToken()
+        });
+        localStorage.setItem("elabuga-memory-marked", "yes");
+        dedicateButton.textContent = formatDedicationCount(count);
+        dedicateCount.textContent = formatDedicationCount(count);
+        dedicateStatus.textContent = "Спасибо, что сохраняете память.";
+    } catch (error) {
+        console.error("Не удалось почтить память:", error);
+        dedicateButton.disabled = false;
+        dedicateButton.textContent = "Почтить память";
+        dedicateStatus.textContent = "Не удалось отправить отметку. Попробуйте ещё раз.";
+    }
+});
+
+loadDedicationCount();
+
 // Запуск
 loadHeroes();
 

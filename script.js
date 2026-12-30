@@ -346,6 +346,8 @@ document.addEventListener("keydown", event => {
 const dedicateButton = document.getElementById("dedicateButton");
 const dedicateCount = document.getElementById("dedicateCount");
 const dedicateStatus = document.getElementById("dedicateStatus");
+const candleStage = document.querySelector(".memory-candle-stage");
+if (localStorage.getItem("elabuga-memory-marked") === "yes") { candleStage.classList.add("is-lit"); dedicateButton.hidden = true; }
 const memorialConfig = window.MEMORIAL_CONFIG || {};
 const supabaseReady = memorialConfig.url && memorialConfig.anonKey &&
     !memorialConfig.url.includes("YOUR_") && !memorialConfig.anonKey.includes("YOUR_");
@@ -401,8 +403,8 @@ async function loadDedicationCount() {
         dedicateCount.textContent = formatDedicationCount(count);
         dedicateButton.disabled = false;
         if (localStorage.getItem("elabuga-memory-marked") === "yes") {
-            dedicateButton.textContent = formatDedicationCount(count);
-            dedicateButton.disabled = true;
+            candleStage.classList.add("is-lit");
+            dedicateButton.hidden = true;
         }
     } catch (error) {
         console.error("Не удалось загрузить счётчик памяти:", error);
@@ -421,9 +423,11 @@ dedicateButton.addEventListener("click", async () => {
             p_visitor_id: getVisitorToken()
         });
         localStorage.setItem("elabuga-memory-marked", "yes");
-        dedicateButton.textContent = formatDedicationCount(count);
+        candleStage.classList.add("is-lit");
         dedicateCount.textContent = formatDedicationCount(count);
         dedicateStatus.textContent = "Спасибо, что сохраняете память.";
+        dedicateButton.classList.add("is-removing");
+        window.setTimeout(() => { dedicateButton.hidden = true; }, 380);
     } catch (error) {
         console.error("Не удалось почтить память:", error);
         dedicateButton.disabled = false;

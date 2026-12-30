@@ -467,6 +467,37 @@ body {
     color: #777;
 }
 
+.advanced-search-toggle {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    margin-left: 12px;
+    padding: 0 12px;
+    border: 1px solid #3b3b3b;
+    border-radius: 8px;
+    background: #151515;
+    color: #c9c9c9;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: color .2s, border-color .2s, background .2s;
+}
+
+.advanced-search-toggle:hover,
+.advanced-search-toggle[aria-expanded="true"] {
+    color: #fff;
+    border-color: #777;
+    background: #202020;
+}
+
+.advanced-search-icon {
+    font-size: 17px;
+    line-height: 1;
+}
+
 .memorial-caption {
     color: #999;
     font-size: 16px;
@@ -592,6 +623,63 @@ body {
 .hero-card:hover .hero-card-arrow {
     background: white;
     color: black;
+}
+
+.hero-card-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.hero-card-actions .hero-card-arrow {
+    margin: 18px auto 0;
+}
+
+.hero-share-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 7px 12px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    background: transparent;
+    color: #bdbdbd;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: color .2s, border-color .2s, background .2s;
+}
+
+.hero-share-button:hover,
+.hero-share-button:focus-visible {
+    color: #fff;
+    border-color: #aaa;
+    background: rgba(255,255,255,.07);
+}
+
+.share-feedback {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    z-index: 2000;
+    padding: 12px 18px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    background: #171717;
+    color: #fff;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 12px);
+    transition: opacity .2s, transform .2s;
+}
+
+.share-feedback.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
 
 /* Нет результатов */
@@ -1205,4 +1293,461 @@ body {
     .help-widget {
         bottom: 75px;
     }
+}
+
+
+/* =================================
+   РАСШИРЕННЫЙ ПОИСК
+================================= */
+.search-filters {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.3fr) minmax(230px, 1fr) minmax(230px, 1fr) auto;
+    align-items: end;
+    gap: 16px;
+    margin: -35px 0 0;
+    padding: 0 22px;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: max-height .35s ease, opacity .25s ease, transform .35s ease,
+        padding .35s ease, margin .35s ease, visibility .35s;
+}
+.search-filters.open {
+    max-height: 260px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    padding: 22px;
+    margin: -35px 0 58px;
+}
+.filter-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.filter-field > span, .filter-group-title {
+    color: #999; font-size: 11px; letter-spacing: .7px; text-transform: uppercase;
+}
+.filter-field input {
+    width: 100%; min-width: 0; height: 42px; padding: 0 11px;
+    border: 1px solid #383838; border-radius: 7px; outline: none;
+    background: #101010; color: #eee; color-scheme: dark; font: inherit; font-size: 13px;
+    transition: border-color .2s, background .2s;
+}
+.filter-field input:focus { border-color: #888; background: #151515; }
+.filter-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-width: 0; }
+.filter-group-title { grid-column: 1 / -1; }
+.reset-filters {
+    min-height: 42px; padding: 0 16px; border: 1px solid #444; border-radius: 7px;
+    background: transparent; color: #bbb; font: inherit; font-size: 12px; cursor: pointer;
+    transition: color .2s, border-color .2s, background .2s;
+}
+.reset-filters:hover { color: #fff; border-color: #888; background: rgba(255,255,255,.06); }
+@media (max-width: 1100px) {
+    .search-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .search-filters.open { max-height: 420px; }
+    .filter-locality { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+    .search-filters { grid-template-columns: 1fr; margin: -18px 0 0; padding: 0 16px; gap: 15px; }
+    .search-filters.open { max-height: none; overflow: visible; margin: -18px 0 42px; padding: 16px; }
+    .filter-locality { grid-column: auto; }
+    .reset-filters { width: 100%; }
+}
+
+
+/* =================================
+   СВЕЧА ПАМЯТИ — КИНОМАТOГРАФИЧНАЯ СЦЕНА
+================================= */
+.memory-candle-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(70px, 9vw, 125px) 24px;
+    background:
+        radial-gradient(ellipse at 50% 70%, rgba(116, 62, 24, .16), transparent 43%),
+        linear-gradient(180deg, #050505 0%, #0a0908 48%, #030303 100%);
+    border-top: 1px solid rgba(255,255,255,.045);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.memory-candle-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: .16;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+    pointer-events: none;
+}
+.memory-candle-scene {
+    width: min(100%, 900px);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.memory-candle-copy { max-width: 620px; }
+.memory-candle-eyebrow {
+    display: block;
+    margin-bottom: 15px;
+    color: #b18a62;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .34em;
+}
+.memory-candle-copy h2 {
+    color: #eee8df;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 4vw, 43px);
+    font-weight: 400;
+    letter-spacing: .12em;
+}
+.memory-candle-copy p {
+    margin: 17px auto 0;
+    color: #938b82;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.8;
+}
+.memory-candle-stage {
+    position: relative;
+    width: 240px;
+    height: 300px;
+    margin: 26px auto 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    filter: drop-shadow(0 22px 35px rgba(0,0,0,.65));
+}
+.candle-light {
+    position: absolute;
+    left: 50%;
+    top: 5px;
+    width: 230px;
+    height: 230px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,181,83,.19) 0%, rgba(198,111,39,.09) 30%, transparent 70%);
+    filter: blur(13px);
+    animation: candleGlow 3.4s ease-in-out infinite alternate;
+}
+.candle-flame {
+    position: absolute;
+    z-index: 4;
+    top: 20px;
+    left: 50%;
+    width: 23px;
+    height: 48px;
+    transform: translateX(-50%) rotate(2deg);
+    transform-origin: 50% 90%;
+    border-radius: 55% 45% 52% 48% / 68% 65% 35% 32%;
+    background: radial-gradient(ellipse at 50% 72%, #fff8d8 0 10%, #ffd27b 27%, #ff8b32 58%, rgba(197,64,16,.15) 82%, transparent 100%);
+    box-shadow: 0 0 13px 5px rgba(255,155,57,.48), 0 0 38px 13px rgba(255,119,35,.18);
+    animation: flameDance 2.2s ease-in-out infinite;
+}
+.flame-core {
+    position: absolute;
+    left: 8px;
+    bottom: 5px;
+    width: 7px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(255,255,222,.92);
+    filter: blur(1px);
+}
+.candle-wick {
+    position: absolute;
+    z-index: 5;
+    top: 61px;
+    left: calc(50% - 1px);
+    width: 3px;
+    height: 12px;
+    border-radius: 2px;
+    background: #21150f;
+}
+.candle-body {
+    position: relative;
+    z-index: 2;
+    width: 76px;
+    height: 170px;
+    margin-bottom: 15px;
+    overflow: visible;
+    border-radius: 9px 9px 5px 5px;
+    background:
+        linear-gradient(90deg, #6e4930 0%, #b88758 12%, #e0bd8c 34%, #c99a68 58%, #805537 88%, #4c3021 100%);
+    box-shadow: inset 7px 0 12px rgba(255,231,184,.16), inset -9px 0 13px rgba(0,0,0,.34), 0 14px 20px rgba(0,0,0,.55);
+}
+.candle-body::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 100%;
+    height: 13px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #5c3a25 0 42%, #d2a477 68%, #8a6040 100%);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,.45);
+}
+.candle-wax-sheen {
+    position: absolute;
+    top: 10px;
+    left: 13px;
+    width: 8px;
+    height: 135px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(255,242,205,.36), rgba(255,242,205,0));
+    filter: blur(3px);
+}
+.candle-wax-drip {
+    position: absolute;
+    top: 2px;
+    z-index: 3;
+    width: 12px;
+    height: 35px;
+    border-radius: 0 0 9px 9px;
+    background: linear-gradient(90deg, #a7774d, #e1bc8e 55%, #986640);
+    box-shadow: 1px 3px 4px rgba(0,0,0,.18);
+}
+.candle-wax-drip-one { left: 13px; height: 29px; }
+.candle-wax-drip-two { right: 12px; height: 43px; width: 10px; }
+.candle-holder {
+    position: absolute;
+    bottom: 7px;
+    width: 142px;
+    height: 15px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #a78a62, #4b3b2b 45%, #17130f 100%);
+    box-shadow: 0 8px 14px rgba(0,0,0,.7), 0 1px 2px rgba(255,220,165,.25);
+}
+.candle-reflection {
+    position: absolute;
+    bottom: -28px;
+    width: 180px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(174,100,43,.2), transparent 70%);
+    filter: blur(8px);
+}
+.memory-candle-action { margin-top: 26px; }
+.dedicate-button {
+    min-width: 210px;
+    min-height: 52px;
+    padding: 0 25px;
+    border: 1px solid rgba(190,151,108,.62);
+    border-radius: 2px;
+    background: linear-gradient(180deg, #2a2119, #17120e);
+    color: #e8d4b8;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    letter-spacing: .08em;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.07);
+    transition: border-color .25s, background .25s, transform .25s, box-shadow .25s;
+}
+.dedicate-button:not(:disabled):hover {
+    transform: translateY(-2px);
+    border-color: #e0b77f;
+    background: linear-gradient(180deg, #3a2a1b, #21170f);
+    box-shadow: 0 10px 30px rgba(143,83,34,.18);
+}
+.dedicate-button:disabled { opacity: .58; cursor: wait; }
+.dedicate-count {
+    min-height: 22px;
+    margin-top: 15px;
+    color: #b8a995;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
+    letter-spacing: .04em;
+}
+.dedicate-status { min-height: 18px; margin-top: 5px; color: #8d8174; font-size: 11px; }
+@keyframes flameDance {
+    0%, 100% { transform: translateX(-50%) rotate(2deg) scale(1); }
+    30% { transform: translateX(-52%) rotate(-3deg) scale(.96, 1.04); }
+    65% { transform: translateX(-48%) rotate(3deg) scale(1.03, .98); }
+}
+@keyframes candleGlow {
+    from { opacity: .72; transform: translateX(-50%) scale(.92); }
+    to { opacity: 1; transform: translateX(-50%) scale(1.08); }
+}
+@media (max-width: 600px) {
+    .memory-candle-section { padding: 65px 20px 72px; }
+    .memory-candle-copy p { max-width: 340px; font-size: 14px; }
+    .memory-candle-stage { margin-top: 18px; transform: scale(.9); transform-origin: center top; margin-bottom: -18px; }
+    .dedicate-button { width: min(100%, 290px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .candle-flame, .candle-light { animation: none; }
+}
+
+/* Новая постановка свечи: холодный воск до личной отметки, огонь после */
+.memory-candle-section { background: radial-gradient(ellipse at 50% 68%, rgba(114,76,45,.12), transparent 38%), linear-gradient(180deg,#080808 0%,#11100e 52%,#070707 100%); }
+.memory-candle-stage { width:280px; height:330px; margin-top:30px; filter:none; }
+.candle-light { top:3px; width:260px; height:260px; opacity:0; transform:translateX(-50%) scale(.55); background:radial-gradient(ellipse,rgba(255,174,79,.24),rgba(191,103,34,.10) 34%,transparent 70%); filter:blur(18px); animation:none; transition:opacity 1.1s ease,transform 1.4s ease; }
+.candle-flame { top:23px; width:19px; height:43px; opacity:0; transform:translateX(-50%) translateY(12px) scale(.15); filter:blur(2px); animation:none; transition:opacity .35s ease,filter .5s ease; }
+.candle-wick { top:62px; height:13px; width:3px; background:#17110d; }
+.candle-body { width:82px; height:184px; margin-bottom:17px; border-radius:12px 12px 5px 5px; background:linear-gradient(90deg,#77716a 0%,#aaa49a 8%,#ded8cb 24%,#f0e9dc 43%,#d2c8b8 67%,#8e877d 91%,#5e5952 100%); box-shadow:inset 5px 0 9px rgba(255,255,255,.25),inset -8px 0 12px rgba(0,0,0,.22),0 17px 25px rgba(0,0,0,.55); }
+.candle-body::before { top:-6px; height:15px; background:radial-gradient(ellipse,#3e3933 0 28%,#9b9387 39%,#e1d9cb 66%,#777066 100%); box-shadow:inset 0 3px 5px rgba(0,0,0,.65); }
+.candle-wax-drip { background:linear-gradient(90deg,#9b9388,#e8e0d3 55%,#a59c90); box-shadow:0 3px 5px rgba(0,0,0,.22); }
+.candle-wax-drip-one { left:10px; height:24px; width:9px; }
+.candle-wax-drip-two { right:11px; height:34px; width:8px; }
+.candle-wax-sheen { left:16px; width:5px; height:150px; background:linear-gradient(180deg,rgba(255,255,255,.58),transparent); }
+.candle-holder { bottom:5px; width:158px; height:22px; border-radius:50% 50% 42% 42%; background:linear-gradient(180deg,#d2b37a 0%,#80633b 22%,#33271a 58%,#0e0c09 100%); box-shadow:0 10px 20px rgba(0,0,0,.7),inset 0 2px 3px rgba(255,235,184,.38); }
+.candle-holder::before { content:""; position:absolute; left:50%; top:-8px; width:105px; height:15px; transform:translateX(-50%); border-radius:50%; background:linear-gradient(180deg,#b99a65,#4a3822); box-shadow:inset 0 2px 3px rgba(255,230,177,.35); }
+.candle-reflection { bottom:-30px; opacity:0; transition:opacity 1.2s ease; }
+.memory-candle-stage.is-lit .candle-light { opacity:1; transform:translateX(-50%) scale(1); animation:candleGlow 3.2s ease-in-out infinite alternate; }
+.memory-candle-stage.is-lit .candle-flame { opacity:1; filter:blur(0); transform:translateX(-50%) translateY(0) scale(1); animation:flameIgnite .85s cubic-bezier(.16,.8,.25,1) both,flameDance 2.4s .85s ease-in-out infinite; }
+.memory-candle-stage.is-lit .candle-reflection { opacity:1; }
+.memory-candle-stage.is-lit .candle-body { box-shadow:inset 5px 0 9px rgba(255,255,255,.25),inset -8px 0 12px rgba(0,0,0,.22),0 0 30px rgba(255,164,76,.08),0 17px 25px rgba(0,0,0,.55); }
+.dedicate-button.is-removing { opacity:0; transform:translateY(8px) scale(.96); transition:opacity .35s ease,transform .35s ease; }
+.dedicate-button[hidden] { display:none !important; }
+@keyframes flameIgnite { 0%{opacity:0;transform:translateX(-50%) translateY(13px) scale(.08,.15);filter:blur(5px)} 45%{opacity:1;transform:translateX(-50%) translateY(-2px) scale(1.18,.82);filter:blur(1px)} 72%{transform:translateX(-50%) translateY(1px) scale(.88,1.12);filter:blur(0)} 100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1);filter:blur(0)} }
+@media (max-width:600px) { .memory-candle-stage { transform:scale(.88); transform-origin:center top; margin-bottom:-35px; } }
+@media (prefers-reduced-motion:reduce) { .candle-flame,.candle-light,.candle-reflection { animation:none !important; transition:none !important; } }
+/* Геометрия фитиля: он выходит из углубления воска и касается основания пламени */
+.candle-flame { top:69px; transform-origin:50% 100%; }
+.candle-wick { top:108px; height:24px; z-index:3; }
+.memory-candle-stage.is-lit .candle-flame { transform-origin:50% 100%; }
+
+/* Фитиль закреплён непосредственно в воске, а не позиционируется от сцены */
+.memory-candle-stage .candle-body { position:relative; }
+.memory-candle-stage .candle-wick {
+    position:absolute;
+    top:-21px;
+    left:calc(50% - 1.5px);
+    width:3px;
+    height:24px;
+    z-index:6;
+}
+.memory-candle-stage .candle-flame {
+    top:86px;
+    z-index:7;
+}
+.memory-candle-stage.is-lit .candle-flame {
+    transform-origin:50% 100%;
+}
+
+
+/* Свеча памяти — цельная иллюстрация с аккуратной геометрией и естественным светом */
+.memory-candle-stage {
+    width: min(100%, 300px);
+    height: 350px;
+    margin: 20px auto 0;
+    position: relative;
+    display: grid;
+    place-items: center;
+    filter: none;
+}
+.memory-candle-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+.memory-candle-art .candle-aura {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+.memory-candle-art .candle-flame-art,
+.memory-candle-art .flame-inner {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+}
+.memory-candle-art .candle-flame-art {
+    filter: drop-shadow(0 0 5px rgba(255,154,66,.5));
+    transition: opacity .35s ease;
+}
+.memory-candle-art .flame-inner {
+    transition: opacity .35s ease;
+}
+.memory-candle-stage.is-lit .candle-aura { opacity: 1; }
+.memory-candle-stage.is-lit .candle-flame-art {
+    opacity: 1;
+    animation: memorialFlame 2.3s ease-in-out infinite;
+}
+.memory-candle-stage.is-lit .flame-inner {
+    opacity: .95;
+    animation: memorialFlameCore 1.8s ease-in-out infinite;
+}
+.memory-candle-stage.is-lit .candle-aura {
+    animation: memorialAura 3.2s ease-in-out infinite alternate;
+}
+@keyframes memorialFlame {
+    0%,100% { transform: rotate(-1.5deg) scaleX(1) scaleY(1); }
+    28% { transform: rotate(2deg) scaleX(.92) scaleY(1.04); }
+    62% { transform: rotate(-2.2deg) scaleX(1.04) scaleY(.97); }
+}
+@keyframes memorialFlameCore {
+    0%,100% { transform: scaleY(1); opacity:.95; }
+    50% { transform: scaleY(.86); opacity:.72; }
+}
+@keyframes memorialAura {
+    from { opacity:.62; }
+    to { opacity:1; }
+}
+.memory-candle-action { margin-top: 2px; }
+@media (max-width:600px) {
+    .memory-candle-stage {
+        width: min(100%, 270px);
+        height: 320px;
+        margin-top: 12px;
+        transform: none;
+    }
+    .memory-candle-action { margin-top: 0; }
+}
+@media (prefers-reduced-motion:reduce) {
+    .memory-candle-art *, .memory-candle-stage { animation:none !important; transition:none !important; }
+}
+
+/* Центрирование счётчика и статуса под свечой */
+.memory-candle-section .dedicate-count,
+.memory-candle-section #dedicateCount,
+.memory-candle-section #dedicateStatus {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+.memory-candle-section .memory-candle-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+.memory-candle-section .dedicate-button {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Счётчик — отдельная строка на всю ширину сцены, строго по центру */
+.memory-candle-scene > .memory-candle-action {
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    width: 100%;
+    max-width: 900px;
+    margin: 2px auto 0;
+    text-align: center;
+}
+.memory-candle-scene > .memory-candle-action > .dedicate-count,
+.memory-candle-scene > .memory-candle-action > .dedicate-status {
+    box-sizing: border-box;
+    display: block;
+    align-self: stretch;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    text-align: center !important;
 }

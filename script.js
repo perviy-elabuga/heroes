@@ -24,12 +24,10 @@ function escapeHTML(value) {
 // Форматирование дат
 function formatDate(date) {
     if (!date) return "Не указана";
+    if (/^\d{4}$/.test(String(date))) return String(date);
 
     const parsed = new Date(date + "T00:00:00");
-
-    if (Number.isNaN(parsed.getTime())) {
-        return "Не указана";
-    }
+    if (Number.isNaN(parsed.getTime())) return "Не указана";
 
     return parsed.toLocaleDateString("ru-RU", {
         day: "2-digit",
@@ -123,19 +121,67 @@ async function loadHeroes() {
     }
 }
 
-// Поиск по ФИО
-heroSearch.addEventListener("input", () => {
+// Расширенный поиск по ФИО, упоминаниям мест и датам.
+const localitySearch = document.getElementById("localitySearch");
+const birthFrom = document.getElementById("birthFrom");
+const birthTo = document.getElementById("birthTo");
+const deathFrom = document.getElementById("deathFrom");
+const deathTo = document.getElementById("deathTo");
+const resetFilters = document.getElementById("resetFilters");
 
-    const query = heroSearch.value
-        .trim()
-        .toLocaleLowerCase("ru");
+function normalizeSearch(value) {
+    return String(value ?? "").trim().toLocaleLowerCase("ru");
+}
 
-    const filteredHeroes = heroes.filter(hero =>
-        hero.name.toLocaleLowerCase("ru").includes(query)
-    );
+function parseStoredDate(value) {
+    if (!value) return null;
+    const raw = String(value).trim();
+    if (/^\d{4}$/.test(raw)) return { year: Number(raw), month: null, day: null };
+    const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!match) return null;
+    return { year: Number(match[1]), month: Number(match[2]), day: Number(match[3]) };
+}
+
+function dateMatchesRange(storedValue, fromValue, toValue) {
+    if (!fromValue && !toValue) return true;
+    const stored = parseStoredDate(storedValue);
+    if (!stored) return false;
+
+    const storedStart = stored.year * 10000 + (stored.month ?? 1) * 100 + (stored.day ?? 1);
+    const storedEnd = stored.year * 10000 + (stored.month ?? 12) * 100 + (stored.day ?? 31);
+    const from = fromValue ? Number(fromValue.replaceAll("-", "")) : -Infinity;
+    const to = toValue ? Number(toValue.replaceAll("-", "")) : Infinity;
+    return storedEnd >= from && storedStart <= to;
+}
+
+function applyFilters() {
+    const nameQuery = normalizeSearch(heroSearch.value);
+    const placeQuery = normalizeSearch(localitySearch.value);
+
+    const filteredHeroes = heroes.filter(hero => {
+        const nameMatches = normalizeSearch(hero.name).includes(nameQuery);
+        const placeText = [hero.biography, hero.details, hero.position].filter(Boolean).join(" ");
+        const placeMatches = !placeQuery || normalizeSearch(placeText).includes(placeQuery);
+
+        return nameMatches &&
+            placeMatches &&
+            dateMatchesRange(hero.birth, birthFrom.value, birthTo.value) &&
+            dateMatchesRange(hero.death, deathFrom.value, deathTo.value);
+    });
 
     renderHeroes(filteredHeroes);
+}
 
+[heroSearch, localitySearch, birthFrom, birthTo, deathFrom, deathTo].forEach(input => {
+    input.addEventListener("input", applyFilters);
+    input.addEventListener("change", applyFilters);
+});
+
+resetFilters.addEventListener("click", () => {
+    [heroSearch, localitySearch, birthFrom, birthTo, deathFrom, deathTo].forEach(input => {
+        input.value = "";
+    });
+    applyFilters();
 });
 
 // Открытие подробной информации

@@ -128,6 +128,15 @@ const birthTo = document.getElementById("birthTo");
 const deathFrom = document.getElementById("deathFrom");
 const deathTo = document.getElementById("deathTo");
 const resetFilters = document.getElementById("resetFilters");
+const advancedSearchToggle = document.getElementById("advancedSearchToggle");
+const searchFilters = document.getElementById("searchFilters");
+
+advancedSearchToggle.addEventListener("click", () => {
+    const isOpen = searchFilters.classList.toggle("open");
+    advancedSearchToggle.setAttribute("aria-expanded", String(isOpen));
+    searchFilters.setAttribute("aria-hidden", String(!isOpen));
+});
+
 
 function normalizeSearch(value) {
     return String(value ?? "").trim().toLocaleLowerCase("ru");

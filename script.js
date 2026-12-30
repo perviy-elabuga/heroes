@@ -362,7 +362,7 @@ function getVisitorToken() {
 
 async function callMemorialRpc(functionName, payload = {}) {
     const response = await fetch(
-        memorialConfig.url.replace(/\\/$/, "") + "/rest/v1/rpc/" + functionName,
+        memorialConfig.url.replace(/\/$/, "") + "/rest/v1/rpc/" + functionName,
         {
             method: "POST",
             headers: {

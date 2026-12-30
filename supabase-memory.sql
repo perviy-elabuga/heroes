@@ -21,6 +21,8 @@ as $$
     select count(*)::bigint from public.memory_dedications;
 $$;
 
+drop function if exists public.dedicate_memory(uuid);
+
 create or replace function public.dedicate_memory(p_visitor_id uuid)
 returns bigint
 language plpgsql

@@ -21,7 +21,7 @@ as $$
     select count(*)::bigint from public.memory_dedications;
 $$;
 
-create or replace function public.dedicate_memory(visitor_id uuid)
+create or replace function public.dedicate_memory(p_visitor_id uuid)
 returns bigint
 language plpgsql
 security definer
@@ -31,7 +31,7 @@ declare
     total bigint;
 begin
     insert into public.memory_dedications (visitor_id)
-    values (dedicate_memory.visitor_id)
+    values (p_visitor_id)
     on conflict (visitor_id) do nothing;
 
     select count(*)::bigint into total

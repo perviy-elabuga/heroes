@@ -373,7 +373,10 @@ async function callMemorialRpc(functionName, payload = {}) {
             body: JSON.stringify(payload)
         }
     );
-    if (!response.ok) throw new Error("Memorial service returned " + response.status);
+    if (!response.ok) {
+        const details = await response.text();
+        throw new Error("Memorial service returned " + response.status + ": " + details);
+    }
     return response.json();
 }
 
@@ -415,7 +418,7 @@ dedicateButton.addEventListener("click", async () => {
     dedicateStatus.textContent = "";
     try {
         const count = await callMemorialRpc("dedicate_memory", {
-            visitor_id: getVisitorToken()
+            p_visitor_id: getVisitorToken()
         });
         localStorage.setItem("elabuga-memory-marked", "yes");
         dedicateButton.textContent = formatDedicationCount(count);

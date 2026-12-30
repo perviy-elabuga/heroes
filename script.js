@@ -63,13 +63,24 @@ function createHeroCard(hero, index) {
                 ${formatDate(hero.death)}
             </div>
 
-            <div class="hero-card-arrow">→</div>
+            <div class="hero-card-actions">
+                <div class="hero-card-arrow" aria-hidden="true">→</div>
+                <button type="button" class="hero-share-button" aria-label="Поделиться страницей: ${escapeHTML(hero.name)}" data-share-hero="${hero.id}">
+                    <span aria-hidden="true">↗</span> Поделиться
+                </button>
+            </div>
 
         </div>
     `;
 
-    card.addEventListener("click", () => {
+    card.addEventListener("click", event => {
+        if (event.target.closest(".hero-share-button")) return;
         openHero(hero.id);
+    });
+
+    card.querySelector(".hero-share-button").addEventListener("click", event => {
+        event.stopPropagation();
+        shareHero(hero);
     });
 
     return card;
@@ -108,6 +119,10 @@ async function loadHeroes() {
         }
 
         renderHeroes(heroes);
+
+        // Открываем героя, если страница была открыта по персональной ссылке.
+        const sharedHeroId = Number(new URLSearchParams(window.location.search).get("hero"));
+        if (sharedHeroId) openHero(sharedHeroId, false);
 
     } catch (error) {
 
@@ -194,7 +209,52 @@ resetFilters.addEventListener("click", () => {
 });
 
 // Открытие подробной информации
-function openHero(id) {
+function getHeroShareUrl(hero) {
+    const url = new URL(window.location.href);
+    url.search = "";
+    url.searchParams.set("hero", String(hero.id));
+    url.hash = "";
+    return url.toString();
+}
+
+async function shareHero(hero) {
+    const shareData = {
+        title: hero.name + " — Елабуга хранит память героев",
+        text: "Память о " + hero.name,
+        url: getHeroShareUrl(hero)
+    };
+
+    if (navigator.share) {
+        try {
+            await navigator.share(shareData);
+            return;
+        } catch (error) {
+            if (error.name === "AbortError") return;
+        }
+    }
+
+    try {
+        await navigator.clipboard.writeText(shareData.url);
+        showShareFeedback("Ссылка скопирована");
+    } catch (error) {
+        window.prompt("Скопируйте ссылку на страницу героя:", shareData.url);
+    }
+}
+
+function showShareFeedback(message) {
+    let feedback = document.querySelector(".share-feedback");
+    if (!feedback) {
+        feedback = document.createElement("div");
+        feedback.className = "share-feedback";
+        feedback.setAttribute("role", "status");
+        document.body.appendChild(feedback);
+    }
+    feedback.textContent = message;
+    feedback.classList.add("visible");
+    window.setTimeout(() => feedback.classList.remove("visible"), 2200);
+}
+
+function openHero(id, updateAddress = true) {
 
     const hero = heroes.find(item => item.id === id);
 
@@ -240,15 +300,32 @@ function openHero(id) {
     heroModal.classList.add("active");
     document.body.style.overflow = "hidden";
 
+    if (updateAddress) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("hero", String(hero.id));
+        window.history.pushState({ heroId: hero.id }, "", url);
+    }
 }
 
 // Закрытие окна
-function closeHero() {
+function closeHero(updateAddress = true) {
 
     heroModal.classList.remove("active");
     document.body.style.overflow = "";
 
+    if (updateAddress && new URLSearchParams(window.location.search).has("hero")) {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("hero");
+        window.history.pushState({}, "", url);
+    }
+
 }
+
+window.addEventListener("popstate", () => {
+    const heroId = Number(new URLSearchParams(window.location.search).get("hero"));
+    if (heroId) openHero(heroId, false);
+    else closeHero(false);
+});
 
 modalClose.addEventListener("click", closeHero);
 

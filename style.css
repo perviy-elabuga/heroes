@@ -1609,3 +1609,7 @@ body {
 @keyframes flameIgnite { 0%{opacity:0;transform:translateX(-50%) translateY(13px) scale(.08,.15);filter:blur(5px)} 45%{opacity:1;transform:translateX(-50%) translateY(-2px) scale(1.18,.82);filter:blur(1px)} 72%{transform:translateX(-50%) translateY(1px) scale(.88,1.12);filter:blur(0)} 100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1);filter:blur(0)} }
 @media (max-width:600px) { .memory-candle-stage { transform:scale(.88); transform-origin:center top; margin-bottom:-35px; } }
 @media (prefers-reduced-motion:reduce) { .candle-flame,.candle-light,.candle-reflection { animation:none !important; transition:none !important; } }
+/* Геометрия фитиля: он выходит из углубления воска и касается основания пламени */
+.candle-flame { top:69px; transform-origin:50% 100%; }
+.candle-wick { top:108px; height:24px; z-index:3; }
+.memory-candle-stage.is-lit .candle-flame { transform-origin:50% 100%; }

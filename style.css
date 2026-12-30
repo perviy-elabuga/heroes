@@ -1613,3 +1613,21 @@ body {
 .candle-flame { top:69px; transform-origin:50% 100%; }
 .candle-wick { top:108px; height:24px; z-index:3; }
 .memory-candle-stage.is-lit .candle-flame { transform-origin:50% 100%; }
+
+/* Фитиль закреплён непосредственно в воске, а не позиционируется от сцены */
+.memory-candle-stage .candle-body { position:relative; }
+.memory-candle-stage .candle-wick {
+    position:absolute;
+    top:-21px;
+    left:calc(50% - 1.5px);
+    width:3px;
+    height:24px;
+    z-index:6;
+}
+.memory-candle-stage .candle-flame {
+    top:86px;
+    z-index:7;
+}
+.memory-candle-stage.is-lit .candle-flame {
+    transform-origin:50% 100%;
+}

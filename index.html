@@ -109,6 +109,17 @@
                             autocomplete="off"
                         >
 
+                        <button
+                            type="button"
+                            class="advanced-search-toggle"
+                            id="advancedSearchToggle"
+                            aria-expanded="false"
+                            aria-controls="searchFilters"
+                        >
+                            <span class="advanced-search-icon" aria-hidden="true">☷</span>
+                            <span>Фильтры</span>
+                        </button>
+
                     </div>
 
                     <div class="memorial-caption">
@@ -120,7 +131,7 @@
                 </div>
 
                 <!-- Расширенный поиск: место ищется по упоминаниям в биографии и дополнительных сведениях -->
-                <div class="search-filters" aria-label="Расширенные фильтры">
+                <div class="search-filters" id="searchFilters" aria-label="Расширенные фильтры" aria-hidden="true">
                     <label class="filter-field filter-locality">
                         <span>Населённый пункт или место</span>
                         <input type="search" id="localitySearch" placeholder="Например, Елабуга" autocomplete="off">

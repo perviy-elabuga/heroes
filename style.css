@@ -1726,3 +1726,28 @@ body {
     margin-left: auto;
     margin-right: auto;
 }
+
+/* Счётчик — отдельная строка на всю ширину сцены, строго по центру */
+.memory-candle-scene > .memory-candle-action {
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    width: 100%;
+    max-width: 900px;
+    margin: 2px auto 0;
+    text-align: center;
+}
+.memory-candle-scene > .memory-candle-action > .dedicate-count,
+.memory-candle-scene > .memory-candle-action > .dedicate-status {
+    box-sizing: border-box;
+    display: block;
+    align-self: stretch;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    text-align: center !important;
+}

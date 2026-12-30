@@ -119,6 +119,24 @@
 
                 </div>
 
+                <!-- Расширенный поиск: место ищется по упоминаниям в биографии и дополнительных сведениях -->
+                <div class="search-filters" aria-label="Расширенные фильтры">
+                    <label class="filter-field filter-locality">
+                        <span>Населённый пункт или место</span>
+                        <input type="search" id="localitySearch" placeholder="Например, Елабуга" autocomplete="off">
+                    </label>
+                    <div class="filter-group">
+                        <span class="filter-group-title">Дата рождения</span>
+                        <label class="filter-field"><span>От</span><input type="date" id="birthFrom"></label>
+                        <label class="filter-field"><span>До</span><input type="date" id="birthTo"></label>
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-group-title">Дата гибели</span>
+                        <label class="filter-field"><span>От</span><input type="date" id="deathFrom"></label>
+                        <label class="filter-field"><span>До</span><input type="date" id="deathTo"></label>
+                    </div>
+                    <button type="button" class="reset-filters" id="resetFilters">Сбросить фильтры</button>
+                </div>
 
                 <!-- Заголовок -->
                 <div class="memorial-title">

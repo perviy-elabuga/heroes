@@ -160,7 +160,7 @@ function applyFilters() {
 
     const filteredHeroes = heroes.filter(hero => {
         const nameMatches = normalizeSearch(hero.name).includes(nameQuery);
-        const placeText = [hero.biography, hero.details, hero.position].filter(Boolean).join(" ");
+        const placeText = [hero.city, hero.biography, hero.details, hero.position].filter(Boolean).join(" ");
         const placeMatches = !placeQuery || normalizeSearch(placeText).includes(placeQuery);
 
         return nameMatches &&
